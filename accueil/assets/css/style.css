@@ -224,6 +224,10 @@ img, svg { display: block; max-width: 100%; }
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .15);
 }
 .section-tete .pastille svg { width: 1.7rem; height: 1.7rem; }
+.section-tete .pastille--image {
+  width: 3.5rem; height: 3.5rem; border-radius: 14px; background: none;
+  box-shadow: 0 3px 10px rgba(111, 45, 32, .25);
+}
 .section-tete h2 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); color: var(--texte); }
 .section-tete p { margin: .4rem 0 0; color: var(--texte-doux); }
 

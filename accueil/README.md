@@ -11,7 +11,11 @@ externe, sans cookie. Il convient à n'importe quel hébergement mutualisé.
 index.html              page d'accueil en français (https://biscandine.fr/)
 en/index.html           page d'accueil en anglais  (https://biscandine.fr/en/)
 assets/css/style.css    feuille de style commune (thème clair et sombre)
-assets/img/              logo (griffon), favicon, icône Apple
+assets/img/              logo (caméléon), favicon, icône Apple
+assets/img/alternatives/faucon/  même jeu de fichiers avec le faucon
+assets/img/sections/     icônes des sections : griffon (jeux), moulinette (outils web),
+                         lettrine (culture), traduction (langues), ophrys abeille (nature),
+                         communauté
 assets/img/apps/         icônes des applications, une par carte (160 × 160, WebP)
 ```
 
@@ -27,7 +31,7 @@ Chaque projet est une `<article class="carte">` dans sa section. Toute modificat
 est à faire dans les deux langues : `index.html` et `en/index.html`.
 
 **Ajouter un livre** : dans la carte Prescel, copier un élément `<li class="livre">…</li>`
-(liste « Livres numérisés », ou « En cours de relecture » avec son badge) et changer le
+(liste « Livres numérisés », ou « En cours ou à venir » avec son badge « en cours » ou « à venir ») et changer le
 titre, l'auteur, la note éventuelle, les lettres du dos, la couleur (`--couleur`), le lien
 Gutenberg (`https://www.gutenberg.org/ebooks/<numéro>`, à retirer s'il n'existe pas encore)
 et le lien EPUB (`https://github.com/fhoudebert/prescel/blob/main/epub/<fichier>.epub`).
@@ -55,5 +59,8 @@ pages peuvent reprendre `assets/css/style.css` : en-tête (`.entete`), sections
 | brique foncé (texte blanc lisible) | `#9e4431` |
 | jaune pastel | `#fff68f` (255, 246, 143) |
 
-Elles sont définies une seule fois en tête de `assets/css/style.css`. Le logo est l'icône
-du griffon (pièce « bent rider ») passée dans ces deux couleurs.
+Elles sont définies une seule fois en tête de `assets/css/style.css`. Le logo est le caméléon,
+en jaune pastel sur brique pour rester lisible en favicon (16 px).
+
+**Revenir au faucon** : copier les cinq fichiers de `assets/img/alternatives/faucon/`
+dans `assets/img/` (ils portent les mêmes noms), sans toucher aux pages.
