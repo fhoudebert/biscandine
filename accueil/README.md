@@ -11,8 +11,10 @@ externe, sans cookie. Il convient à n'importe quel hébergement mutualisé.
 index.html              page d'accueil en français (https://biscandine.fr/)
 en/index.html           page d'accueil en anglais  (https://biscandine.fr/en/)
 assets/css/style.css    feuille de style commune (thème clair et sombre)
-assets/img/              logo (faucon), favicon, icône Apple
-assets/img/sections/     icônes des sections Jeux de plateau (griffon) et Nature (ophrys abeille)
+assets/img/              logo (caméléon), favicon, icône Apple
+assets/img/alternatives/faucon/  même jeu de fichiers avec le faucon
+assets/img/sections/     icônes des sections : griffon (jeux), moulinette (outils web),
+                         lettrine (culture), traduction (langues), ophrys abeille (nature)
 assets/img/apps/         icônes des applications, une par carte (160 × 160, WebP)
 ```
 
@@ -56,5 +58,8 @@ pages peuvent reprendre `assets/css/style.css` : en-tête (`.entete`), sections
 | brique foncé (texte blanc lisible) | `#9e4431` |
 | jaune pastel | `#fff68f` (255, 246, 143) |
 
-Elles sont définies une seule fois en tête de `assets/css/style.css`. Le logo est le faucon
-pèlerin, choisi parce qu'il reste lisible en favicon (16 px).
+Elles sont définies une seule fois en tête de `assets/css/style.css`. Le logo est le caméléon,
+en jaune pastel sur brique pour rester lisible en favicon (16 px).
+
+**Revenir au faucon** : copier les cinq fichiers de `assets/img/alternatives/faucon/`
+dans `assets/img/` (ils portent les mêmes noms), sans toucher aux pages.
