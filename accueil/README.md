@@ -11,7 +11,8 @@ externe, sans cookie. Il convient à n'importe quel hébergement mutualisé.
 index.html              page d'accueil en français (https://biscandine.fr/)
 en/index.html           page d'accueil en anglais  (https://biscandine.fr/en/)
 assets/css/style.css    feuille de style commune (thème clair et sombre)
-assets/img/favicon.svg  icône du site
+assets/img/              logo (griffon), favicon, icône Apple
+assets/img/apps/         icônes des applications, une par carte (160 × 160, WebP)
 ```
 
 ## Mise en ligne
@@ -26,12 +27,19 @@ Chaque projet est une `<article class="carte">` dans sa section. Toute modificat
 est à faire dans les deux langues : `index.html` et `en/index.html`.
 
 **Ajouter un livre** : dans la carte Prescel, copier un élément `<li class="livre">…</li>`
-de la liste `livres` et changer le numéro Gutenberg, le titre, l'auteur, les deux ou
-trois lettres du dos et la couleur (`--couleur`).
+(liste « Livres numérisés », ou « En cours de relecture » avec son badge) et changer le
+titre, l'auteur, la note éventuelle, les lettres du dos, la couleur (`--couleur`), le lien
+Gutenberg (`https://www.gutenberg.org/ebooks/<numéro>`, à retirer s'il n'existe pas encore)
+et le lien EPUB (`https://github.com/fhoudebert/prescel/blob/main/epub/<fichier>.epub`).
 
 **Ajouter une carte** : copier une carte de la même section. Une section qui n'a qu'une
 carte porte la classe `section--compacte` (titre à gauche, carte à droite) ; la retirer
 quand une deuxième carte arrive.
+
+**Icônes** : chaque carte affiche `assets/img/apps/<nom>.webp`, une tuile carrée de
+160 × 160 px aux coins arrondis, sur fond jaune pastel quand l'icône d'origine est
+transparente. Pour une nouvelle application, préparer une image de ce format et l'indiquer
+dans la balise `<img class="appli">` de la carte.
 
 **Blog, forum** : ils figurent dans le menu comme « bientôt » (`<span class="bientot">`) et
 dans la section Communauté. Le moment venu, remplacer le `<span>` du menu par un lien
@@ -47,4 +55,5 @@ pages peuvent reprendre `assets/css/style.css` : en-tête (`.entete`), sections
 | brique foncé (texte blanc lisible) | `#9e4431` |
 | jaune pastel | `#fff68f` (255, 246, 143) |
 
-Elles sont définies une seule fois en tête de `assets/css/style.css`.
+Elles sont définies une seule fois en tête de `assets/css/style.css`. Le logo est l'icône
+du griffon (pièce « bent rider ») passée dans ces deux couleurs.

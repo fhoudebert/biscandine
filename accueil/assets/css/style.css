@@ -113,7 +113,7 @@ img, svg { display: block; max-width: 100%; }
   font-family: var(--police-titre); font-size: 1.35rem; font-weight: 700;
   letter-spacing: .01em;
 }
-.marque svg { width: 2.1rem; height: 2.1rem; flex: none; }
+.marque img { width: 2.5rem; height: 2.5rem; flex: none; border-radius: 9px; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
 
 .nav { margin-left: auto; }
 .nav ul {
@@ -249,11 +249,33 @@ img, svg { display: block; max-width: 100%; }
 .carte:hover { box-shadow: var(--ombre-forte); transform: translateY(-3px); }
 .carte:hover::before { opacity: 1; }
 
+.carte-tete { display: flex; gap: .9rem; align-items: center; margin-bottom: .8rem; }
+.carte-tete h3 { margin-bottom: 0; }
+.appli {
+  flex: none; width: 64px; height: 64px; border-radius: 15px;
+  background: var(--jaune-doux);
+  box-shadow: 0 0 0 1px rgba(158, 68, 49, .25), 0 3px 8px rgba(60, 30, 20, .15);
+  transition: transform .2s;
+}
+.carte:hover .appli { transform: rotate(-3deg) scale(1.04); }
+@media (prefers-color-scheme: dark) { .appli { box-shadow: 0 0 0 1px rgba(255, 246, 143, .25), 0 3px 8px rgba(0, 0, 0, .4); } }
+
 .carte .surtitre {
   font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
   color: var(--brique); margin-bottom: .35rem;
 }
-@media (prefers-color-scheme: dark) { .carte .surtitre { color: #f29a84; } }
+@media (prefers-color-scheme: dark) { .carte-tete { display: flex; gap: .9rem; align-items: center; margin-bottom: .8rem; }
+.carte-tete h3 { margin-bottom: 0; }
+.appli {
+  flex: none; width: 64px; height: 64px; border-radius: 15px;
+  background: var(--jaune-doux);
+  box-shadow: 0 0 0 1px rgba(158, 68, 49, .25), 0 3px 8px rgba(60, 30, 20, .15);
+  transition: transform .2s;
+}
+.carte:hover .appli { transform: rotate(-3deg) scale(1.04); }
+@media (prefers-color-scheme: dark) { .appli { box-shadow: 0 0 0 1px rgba(255, 246, 143, .25), 0 3px 8px rgba(0, 0, 0, .4); } }
+
+.carte .surtitre { color: #f29a84; } }
 .carte h3 { font-size: 1.4rem; margin-bottom: .55rem; }
 .carte p { color: var(--texte-doux); font-size: .98rem; }
 .carte .etiquettes {
@@ -296,27 +318,43 @@ img, svg { display: block; max-width: 100%; }
 
 /* --- Bibliothèque (livres numérisés) ------------------------------------- */
 
+.livres-titre {
+  font-family: var(--police-titre); font-size: 1.1rem; margin: .6rem 0 .7rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+.livres-titre::after { content: ""; flex: 1; height: 1px; background: var(--trait); }
 .livres {
-  list-style: none; margin: .4rem 0 0; padding: 0;
+  list-style: none; margin: 0 0 1rem; padding: 0;
   display: grid; gap: .8rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
 }
-.livre a {
-  display: flex; gap: .85rem; align-items: stretch; height: 100%;
-  padding: .8rem; border-radius: 10px; text-decoration: none; color: var(--texte);
+.livre {
+  display: flex; gap: .85rem; align-items: stretch;
+  padding: .8rem; border-radius: 10px;
   border: 1px solid var(--trait); background: var(--fond);
-  transition: border-color .2s, background .2s;
+  transition: border-color .2s;
 }
-.livre a:hover { border-color: var(--brique); background: var(--fond-alt); }
+.livre:hover { border-color: var(--brique); }
+.livres--en-cours .livre { border-style: dashed; }
 .livre .dos {
-  flex: none; width: 2.6rem; border-radius: 3px 6px 6px 3px;
+  flex: none; width: 2.6rem; min-height: 5.2rem; border-radius: 3px 6px 6px 3px;
   background: linear-gradient(90deg, rgba(0,0,0,.25) 0 4px, transparent 4px), var(--couleur, var(--brique));
   box-shadow: inset -2px 0 0 rgba(255, 255, 255, .15);
   display: grid; place-items: center;
   color: var(--jaune); font-family: var(--police-titre); font-weight: 700; font-size: .85rem;
 }
+.livre-corps { display: flex; flex-direction: column; min-width: 0; }
+.livre-corps .badge { margin-bottom: .35rem; }
 .livre strong { display: block; font-family: var(--police-titre); font-size: 1.05rem; line-height: 1.25; }
-.livre span.auteur { display: block; font-size: .85rem; color: var(--texte-doux); margin-top: .2rem; }
+.livre .auteur { display: block; font-size: .85rem; color: var(--texte-doux); margin-top: .2rem; }
+.livre .note { display: block; font-size: .85rem; font-style: italic; color: var(--texte); margin-top: .35rem; }
+.livre-liens { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: auto; padding-top: .5rem; }
+.livre-liens a {
+  display: inline-flex; align-items: center; gap: .25rem;
+  font-size: .85rem; font-weight: 600; text-decoration: none;
+}
+.livre-liens a:hover { text-decoration: underline; }
+.livre-liens svg { width: .95rem; height: .95rem; }
 
 /* --- Bientôt -------------------------------------------------------------- */
 
